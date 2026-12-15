@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba Dental — Huánuco (demo)</title>
+<meta name="description" content="Página de demostración de un consultorio dental en Huánuco, hecha por Denis Tumbay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#13293D;background:#FFFFFF}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.demo-bar{background:#13293D;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.demo-bar a{color:#7FD1E8;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #E6EEF3}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'DM Serif Display',serif;font-size:26px}
+.logo svg{width:36px;height:36px}
+.links{display:flex;gap:24px;font-weight:500;font-size:15px;color:#3E5469}
+.links a{text-decoration:none}.links a:hover{color:#1A8BB0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn-b{background:#1A8BB0;color:#fff}.btn-b:hover{background:#15738F}
+.btn-l{background:#EAF6FA;color:#13293D}
+.hero{background:linear-gradient(180deg,#EFF8FB,#FFFFFF);padding:64px 0 72px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:44px;align-items:center}
+.hero-t{flex:1 1 500px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #D6E9F0;color:#1A8BB0;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:58px;line-height:1.05;margin:0 0 18px}
+h1 em{font-style:italic;color:#1A8BB0}
+.lead{font-size:19px;line-height:1.6;color:#4A5E70;margin:0 0 28px;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14px;color:#4A5E70}
+.trust span:before{content:"✓ ";color:#1A8BB0;font-weight:700}
+.hero-art{flex:1 1 340px;max-width:440px;margin:0 auto}
+section{padding:76px 0}
+.soft{background:#F6FAFC}
+.h2{font-size:42px;margin:0 0 10px}
+.sub{color:#5A6E80;font-size:17px;margin:0 0 40px;max-width:640px;line-height:1.6}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid #E3EDF2;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 10px 30px rgba(19,41,61,.08)}
+.ico{width:50px;height:50px;border-radius:14px;background:#EAF6FA;display:flex;align-items:center;justify-content:center}
+.ico svg{width:26px;height:26px;stroke:#1A8BB0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:4px 0 0;font-size:19px}
+.card p{margin:0;color:#5A6E80;line-height:1.55;font-size:15px}
+.price{margin-top:auto;font-weight:700;color:#1A8BB0}
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{padding:6px 0}
+.n{font-family:'DM Serif Display',serif;font-size:46px;color:#7FD1E8;line-height:1}
+.step h3{margin:8px 0 6px;font-size:19px}
+.step p{margin:0;color:#5A6E80;line-height:1.55}
+.ortho{background:#13293D;color:#fff;border-radius:26px;padding:44px;display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between}
+.ortho h2{margin:0 0 10px;font-size:38px}
+.ortho p{margin:0;color:#C5D6E2;font-size:17px;line-height:1.6;max-width:560px}
+.ortho .big{font-family:'DM Serif Display',serif;font-size:46px;color:#7FD1E8}
+.team{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.doc{background:#fff;border:1px solid #E3EDF2;border-radius:20px;padding:26px;display:flex;gap:16px;align-items:center}
+.av{flex:none;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:#fff;background:#1A8BB0}
+.doc h3{margin:0 0 4px;font-size:18px}.doc p{margin:0;color:#5A6E80;font-size:14px;line-height:1.5}
+.book{display:flex;flex-wrap:wrap;gap:40px}
+.book-l{flex:1 1 340px}
+form{flex:1 1 440px;background:#fff;border:1px solid #E3EDF2;border-radius:24px;padding:28px;display:grid;gap:14px;box-shadow:0 10px 40px rgba(19,41,61,.06)}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #D6E3EA;border-radius:12px;background:#FAFCFD;color:#13293D}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1A8BB0}
+.row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.note{font-size:13px;color:#6B7E8F;margin:0}
+.info{display:grid;gap:16px;margin-top:22px}
+.info div{display:flex;gap:12px;line-height:1.5}
+.info b{display:block}
+.map{width:100%;height:280px;border:0;border-radius:20px;margin-top:28px}
+details{background:#fff;border:1px solid #E3EDF2;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:600;font-size:17px;cursor:pointer}
+details p{color:#5A6E80;line-height:1.6;margin:12px 0 0}
+footer{background:#0E1F2E;color:#B8C7D3;padding:44px 0 26px;font-size:15px}
+footer .cols{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer h4{color:#fff;margin:0 0 10px;font-family:'DM Serif Display',serif;font-weight:400;font-size:20px}
+.credit{border-top:1px solid #23384A;margin-top:28px;padding-top:18px;font-size:14px;text-align:center}
+.credit a{color:#7FD1E8;font-weight:700}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@media(max-width:760px){.links{display:none}h1{font-size:40px}.h2{font-size:32px}.row{grid-template-columns:1fr}section{padding:54px 0}.ortho{padding:30px}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Esta es una <b>página de demostración</b> con un negocio inventado. ¿Quieres una así para tu consultorio? <a href="https://denis-tumbay-web.vercel.app">Habla con Denis Tumbay</a></div>
+
+<header>
+<div class="wrap nav">
+<a class="logo" href="#">
+<svg viewBox="0 0 48 48"><path d="M14 6c-6 0-10 5-10 12 0 6 2 9 4 14 2 6 3 12 7 12 3 0 3-6 5-10 1-2 2-3 4-3s3 1 4 3c2 4 2 10 5 10 4 0 5-6 7-12 2-5 4-8 4-14 0-7-4-12-10-12-4 0-6 2-10 2S18 6 14 6z" fill="#1A8BB0"/><path d="M15 14c-3 0-5 3-5 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+Alba Dental</a>
+<nav class="links"><a href="#tratamientos">Tratamientos</a><a href="#ortodoncia">Ortodoncia</a><a href="#equipo">Equipo</a><a href="#citas">Citas</a></nav>
+<a class="btn btn-b" href="#citas">Agendar cita</a>
+</div>
+</header>
+
+<div class="hero">
+<div class="wrap">
+<div class="hero-t">
+<span class="chip">🦷 Consultorio dental en Huánuco</span>
+<h1>Una sonrisa sana, <em>sin miedo</em> al dentista</h1>
+<p class="lead">Atención cuidadosa, equipos modernos y precios claros desde la primera visita. Tu evaluación inicial es gratis.</p>
+<div class="cta">
+<a class="btn btn-b" href="#citas">Agendar evaluación gratis</a>
+<a class="btn btn-l" href="#tratamientos">Ver tratamientos</a>
+</div>
+<div class="trust"><span>Cirujanos dentistas colegiados</span><span>Pago en cuotas</span><span>Niños y adultos</span></div>
+</div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 440 400">
+<circle cx="220" cy="200" r="180" fill="#DFF2F8"/>
+<circle cx="372" cy="86" r="26" fill="#BDE6F2"/>
+<circle cx="70" cy="300" r="18" fill="#BDE6F2"/>
+<path d="M150 90c-34 0-58 28-58 68 0 34 12 52 24 80 12 34 17 70 40 70 17 0 18-34 28-56 6-12 12-18 22-18s16 6 22 18c10 22 11 56 28 56 23 0 28-36 40-70 12-28 24-46 24-80 0-40-24-68-58-68-24 0-34 12-56 12s-32-12-56-12z" fill="#fff" stroke="#1A8BB0" stroke-width="6"/>
+<path d="M150 128c-16 0-28 14-28 32" stroke="#BDE6F2" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g fill="#7FD1E8"><path d="M330 150l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M110 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M340 270l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+</svg>
+</div>
+</div>
+</div>
+
+<section id="tratamientos">
+<div class="wrap">
+<h2 class="h2">Tratamientos</h2>
+<p class="sub">Te explicamos cada paso y el precio antes de empezar. Precios referenciales: el costo final se define en tu evaluación.</p>
+<div class="grid">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg></div><h3>Limpieza dental</h3><p>Retiramos sarro y manchas para prevenir caries y mal aliento.</p><div class="price">Desde S/ 60</div></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h3>Blanqueamiento</h3><p>Dientes más blancos en una sola sesión, de forma segura.</p><div class="price">Desde S/ 350</div></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 9v6M10 9v6M14 9v6M18 9v6"/></svg></div><h3>Ortodoncia</h3><p>Brackets metálicos o estéticos para alinear tu sonrisa.</p><div class="price">Desde S/ 150 al mes</div></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7h8M8 11h8M9 15h6"/></svg></div><h3>Implantes</h3><p>Reemplaza piezas perdidas con resultados naturales y duraderos.</p><div class="price">Evaluación previa</div></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 3 7 7 0 6-7 11-7 11S5 16 5 10c0-4 3-7 7-7z"/></svg></div><h3>Curaciones y endodoncia</h3><p>Tratamos caries y dolor para salvar tu diente natural.</p><div class="price">Desde S/ 70</div></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/></svg></div><h3>Odontopediatría</h3><p>Atención paciente y divertida para que los niños no tengan miedo.</p><div class="price">Desde S/ 50</div></div>
+</div>
+</div>
+</section>
+
+<section class="soft">
+<div class="wrap">
+<h2 class="h2">Cómo es tu primera visita</h2>
+<p class="sub">Sin sorpresas: sabes qué se hará y cuánto cuesta antes de empezar.</p>
+<div class="steps">
+<div class="step"><div class="n">01</div><h3>Agendas por WhatsApp</h3><p>Eliges el día y el turno que te acomoden.</p></div>
+<div class="step"><div class="n">02</div><h3>Evaluación gratis</h3><p>Revisamos tu boca y resolvemos tus dudas.</p></div>
+<div class="step"><div class="n">03</div><h3>Plan y presupuesto</h3><p>Te damos el plan de tratamiento con precios por escrito.</p></div>
+<div class="step"><div class="n">04</div><h3>Tratamiento y control</h3><p>Te acompañamos hasta el final y te recordamos tus controles.</p></div>
+</div>
+</div>
+</section>
+
+<section id="ortodoncia">
+<div class="wrap">
+<div class="ortho">
+<div><h2>Ortodoncia en cuotas</h2><p>Empieza tu tratamiento con una inicial baja y paga mes a mes. Incluye controles mensuales y retenedores al terminar.</p></div>
+<div style="text-align:center"><div class="big">S/ 150</div><div style="color:#C5D6E2;margin-bottom:14px">cuota mensual referencial</div><a class="btn btn-b" href="#citas">Quiero evaluarme</a></div>
+</div>
+</div>
+</section>
+
+<section id="equipo" class="soft">
+<div class="wrap">
+<h2 class="h2">Nuestro equipo</h2>
+<p class="sub">Profesionales que te atienden con calma y te explican todo.</p>
+<div class="team">
+<div class="doc"><div class="av">AC</div><div><h3>Dra. Ana Cárdenas</h3><p>Cirujana dentista · Ortodoncia</p></div></div>
+<div class="doc"><div class="av" style="background:#13293D">RT</div><div><h3>Dr. Renzo Torres</h3><p>Cirujano dentista · Implantes y endodoncia</p></div></div>
+<div class="doc"><div class="av" style="background:#7FB8C9">SP</div><div><h3>Dra. Sofía Ponce</h3><p>Cirujana dentista · Odontopediatría</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="citas">
+<div class="wrap book">
+<div class="book-l">
+<h2 class="h2">Agenda tu cita</h2>
+<p class="sub">Completa tus datos y se abrirá WhatsApp con tu mensaje listo. Te confirmamos el horario en minutos.</p>
+<div class="info">
+<div>📍<span><b>Dirección</b>Jr. Ejemplo 789, Huánuco (dirección de muestra)</span></div>
+<div>🕘<span><b>Horario</b>Lunes a viernes: 9:00 a. m. – 8:00 p. m.<br>Sábados: 9:00 a. m. – 2:00 p. m.</span></div>
+<div>📞<span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
+</div>
+</div>
+<form id="f">
+<div class="row">
+<label>Tu nombre<input name="n" required placeholder="Ej.: Carla"></label>
+<label>¿Para quién es la cita?<select name="p"><option>Para mí</option><option>Para mi hijo o hija</option><option>Para otro familiar</option></select></label>
+</div>
+<label>Tratamiento<select name="t"><option>Evaluación gratis</option><option>Limpieza dental</option><option>Blanqueamiento</option><option>Ortodoncia</option><option>Implantes</option><option>Dolor o curación</option></select></label>
+<div class="row">
+<label>Día<input type="date" name="d" required></label>
+<label>Turno<select name="h"><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label>
+</div>
+<label>Comentario (opcional)<textarea name="c" rows="3" placeholder="Ej.: me duele una muela desde ayer"></textarea></label>
+<button class="btn btn-b" type="submit">Enviar por WhatsApp</button>
+<p class="note">Demo: el mensaje llega a Denis Tumbay, el creador de esta página.</p>
+</form>
+</div>
+</section>
+
+<section class="soft">
+<div class="wrap">
+<h2 class="h2">Preguntas frecuentes</h2>
+<p class="sub">Lo que más nos preguntan antes de la primera cita.</p>
+<details><summary>¿La evaluación de verdad es gratis?</summary><p>Sí. En la primera visita revisamos tu boca y te damos el plan y el presupuesto, sin costo y sin compromiso.</p></details>
+<details><summary>¿Puedo pagar en cuotas?</summary><p>Sí. La ortodoncia y los tratamientos largos se pueden pagar en cuotas mensuales. Aceptamos efectivo, Yape, Plin y tarjetas.</p></details>
+<details><summary>¿Atienden a niños?</summary><p>Sí, tenemos una especialista en odontopediatría que atiende a los más pequeños con paciencia.</p></details>
+<details><summary>Tengo mucho dolor, ¿me pueden atender hoy?</summary><p>Escríbenos por WhatsApp y te buscamos un espacio lo antes posible dentro de nuestro horario.</p></details>
+<iframe class="map" loading="lazy" title="Mapa de Huánuco" src="https://www.google.com/maps?q=Plaza%20de%20Armas%2C%20Hu%C3%A1nuco%2C%20Per%C3%BA&output=embed"></iframe>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><h4>Alba Dental</h4>Consultorio dental en Huánuco.<br>Una sonrisa sana, sin miedo.</div>
+<div><h4>Horario</h4>Lun–Vie: 9 a. m. – 8 p. m.<br>Sáb: 9 a. m. – 2 p. m.</div>
+<div><h4>Contacto</h4>Jr. Ejemplo 789, Huánuco<br>WhatsApp 999 999 999</div>
+</div>
+<div class="credit">Página de demostración con un negocio inventado. Diseñada por <a href="https://denis-tumbay-web.vercel.app">Denis Tumbay</a> · Páginas web para negocios de Huánuco</div>
+</div>
+</footer>
+
+<a class="wa-float" aria-label="Escribir por WhatsApp" href="https://wa.me/51900202072?text=Hola%2C%20vi%20la%20demo%20de%20Alba%20Dental%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">
+<svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.7-1.5-3.6-1.5-5.5C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>
+</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var d=new FormData(this),q=encodeURIComponent;
+var msg='Hola Alba Dental 🦷, quiero agendar una cita.%0A'+
+'*Nombre:* '+q(d.get('n'))+'%0A'+
+'*Cita:* '+q(d.get('p'))+'%0A'+
+'*Tratamiento:* '+q(d.get('t'))+'%0A'+
+'*Día:* '+q(d.get('d'))+' — '+q(d.get('h'))+
+(d.get('c')?'%0A*Comentario:* '+q(d.get('c')):'')+
+'%0A%0A(Mensaje enviado desde la demo de Denis Tumbay)';
+window.open('https://wa.me/51900202072?text='+msg,'_blank');
+});
+document.querySelector('input[type=date]').min=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
