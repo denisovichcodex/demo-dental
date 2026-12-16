@@ -560,6 +560,9 @@ Alba Dental</a>
 </a>
 
 <script>
+/* hora de Perú (America/Lima, UTC-5 todo el año) sin importar la zona del aparato */
+function lima(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()-300)*60000)}
+function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ===== ANTES Y DESPUÉS: casos ilustrativos (edítalos aquí) =====
@@ -639,7 +642,7 @@ fDia.setCustomValidity(wd===0?'Los domingos no atendemos. Elige otro día.':'');
 hint.classList.toggle('warn',wd===0);
 hint.textContent=wd===0?'Los domingos no atendemos. Elige de lunes a sábado.':wd===6?'Los sábados atendemos solo en la mañana, de 9 a. m. a 2 p. m.':hint0}
 fDia.addEventListener('change',turnos);
-var hoy=new Date();fDia.min=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
+var hoy=lima();fDia.min=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
 
 document.getElementById('f').addEventListener('submit',function(e){
 e.preventDefault();
