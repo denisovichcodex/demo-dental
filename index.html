@@ -8,14 +8,26 @@
 <title>Alba Dental — Huánuco (demo)</title>
 <meta name="description" content="Alba Dental en Huánuco: limpieza, blanqueamiento, ortodoncia en cuotas e implantes. Evaluación gratis. Página de demostración hecha por nuByte, agencia digital.">
 <link rel="canonical" href="https://albadental-huanuco.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alba Dental">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://albadental-huanuco.vercel.app/">
 <meta property="og:title" content="Alba Dental — Huánuco">
 <meta property="og:description" content="Una sonrisa sana, sin miedo al dentista. Evaluación gratis.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=75">
+<meta property="og:image" content="https://albadental-huanuco.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alba Dental en Huánuco: Una sonrisa sana, sin miedo al dentista">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alba Dental — Huánuco">
+<meta name="twitter:description" content="Una sonrisa sana, sin miedo al dentista. Evaluación gratis.">
+<meta name="twitter:image" content="https://albadental-huanuco.vercel.app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=800&h=700&fit=crop&crop=focalpoint&fp-x=.7&fp-y=.55&q=62&auto=format" media="(max-width:560px)">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=1100&h=1250&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.5&q=60&auto=format" media="(min-width:561px)">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=800&h=700&fit=crop&crop=focalpoint&fp-x=.7&fp-y=.55&q=62&auto=format" media="(max-width:560px)">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=1100&h=1250&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.5&q=60&auto=format" media="(min-width:561px)">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--b:#1A8BB0;--b2:#126F8E;--ink:#13293D;--mut:#4F6476;--sky:#EAF6FA;--line:#E1ECF1;--soft:#F5FAFC;--acc:#8FD8EC;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -90,7 +102,7 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.95;margin:0 0 24px;max-width:6
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:15px;color:#2E4459;font-weight:700}
 .trust span{display:flex;align-items:center;gap:8px}
-.trust span:before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+content:"";background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
 .float{position:absolute;z-index:3;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -14px rgba(19,41,61,.35);display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);animation:bob 5s ease-in-out infinite}
 .float b{display:block;font-size:16px;color:var(--ink)}
 .float .ic{width:42px;height:42px;border-radius:12px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:20px}
@@ -195,7 +207,7 @@ section{padding:110px 0;scroll-margin-top:64px}
 .ph-stack .bdg b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:48px;line-height:1;color:var(--acc)}
 .check{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:14px}
 .check li{display:flex;gap:12px;font-size:17px;line-height:1.5}
-.check li:before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.check li:before{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 
 /* ortodoncia */
 .ortho{position:relative;background:var(--ink);color:#fff;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
@@ -289,7 +301,7 @@ body:not(.flt) .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);
 .f2{display:none}.f1{right:20px;bottom:24px}
 .stats .wrap{grid-template-columns:1fr 1fr}
 .grid{grid-template-columns:1fr 1fr}.card.big{grid-column:span 2}
-.ba-wrap,.split,.book,.ortho{grid-template-columns:1fr}
+.ba-wrap,.split,.book,.ortho{grid-template-columns:1fr}.ba-info{order:-1}
 .steps{grid-template-columns:1fr 1fr}.step.big{grid-column:span 2;grid-row:auto;min-height:0}
 .team{grid-template-columns:1fr 1fr 1fr}
 .reviews{grid-template-columns:1fr 1fr}.r:first-child{grid-column:span 2}
@@ -333,9 +345,13 @@ html{scroll-behavior:auto}
 *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 .rv{opacity:1;transform:none}
 }
+.i{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.i.s{width:15px;height:15px;vertical-align:-2px;margin-right:2px}
+.float .ic .i,.info .ic .i{width:24px;height:24px;color:var(--b)}
+.lr{border:0;border-radius:22px;padding:30px 26px 24px;max-width:min(420px,calc(100vw - 40px));background:#FFFFFF;color:#13293D;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);text-align:center}.lr::backdrop{background:rgba(10,12,14,.6)}.lr .ico{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:color-mix(in srgb,#126F8E 14%,transparent);color:#126F8E}.lr .ico .i{width:26px;height:26px}.lr h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#13293D}.lr p{margin:0 0 20px;font-size:16px;line-height:1.55;opacity:.85}.lr button{min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#126F8E;color:#fff;font:inherit;font-weight:700;cursor:pointer}.lr button:focus-visible{outline:3px solid #126F8E;outline-offset:3px}@media (prefers-reduced-motion:no-preference){.lr[open]{animation:lrIn .25s cubic-bezier(.2,.8,.2,1)}@keyframes lrIn{from{opacity:0;transform:translateY(12px) scale(.97)}}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2 2 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.7a2 2 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2 2 0 0 0-2 0L6.4 21a.5.5 0 0 1-.8-.6l.9-5.1a2 2 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.1-.7a2 2 0 0 0 1.6-1.2z"/></symbol></defs></svg>
 
 <div class="demo-bar">Esta es una <b>página de demostración</b> con un negocio inventado. ¿Quieres una así para tu consultorio? <a href="https://denis-tumbay-web.vercel.app">Habla con nuByte</a></div>
 
@@ -371,8 +387,8 @@ Alba Dental</a>
 </div>
 <div class="trust rv d3"><span>Cirujanos dentistas colegiados</span><span>Pago en cuotas</span><span>Niños y adultos</span></div>
 </div>
-<div class="float f1"><div class="ic">✨</div><div><b>Evaluación gratis</b>Sin compromiso</div></div>
-<div class="float f2"><div class="ic">💳</div><div><b>Pago en cuotas</b>Yape, Plin o tarjeta</div></div>
+<div class="float f1"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></div><div><b>Evaluación gratis</b>Sin compromiso</div></div>
+<div class="float f2"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></div><div><b>Pago en cuotas</b>Yape, Plin o tarjeta</div></div>
 </div>
 
 <div class="stats"><div class="wrap">
@@ -380,7 +396,7 @@ Alba Dental</a>
 <div><b class="cnt" data-to="2500" data-pre="+">+2,500</b><span>pacientes atendidos</span></div>
 <div><b>10</b><span>años de experiencia</span></div>
 <div><b class="cnt" data-to="98" data-suf="%">98%</b><span>recomiendan</span></div>
-<div><b>4.9 ★</b><span>valoración</span></div>
+<div><b>4.9 <svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></b><span>valoración</span></div>
 </div></div>
 
 <section id="tratamientos">
@@ -488,11 +504,11 @@ Alba Dental</a>
 <section id="opiniones">
 <div class="wrap">
 <div class="head"><div><span class="kicker rv">Opiniones</span><h2 class="h2 rv d1">Pacientes que <em>ya sonríen</em></h2></div>
-<div class="rv d2"><p class="sub" style="margin-bottom:12px">Lo que dicen nuestros pacientes en Google.</p><div class="gbadge"><b>4.9</b><span class="stars">★★★★★</span><span>128 reseñas en Google</span></div></div></div>
+<div class="rv d2"><p class="sub" style="margin-bottom:12px">Lo que dicen nuestros pacientes en Google.</p><div class="gbadge"><b>4.9</b><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><span>128 reseñas en Google</span></div></div></div>
 <div class="reviews">
-<div class="r rv"><span class="stars">★★★★★</span><p>“Siempre tuve miedo al dentista, pero aquí me explicaron todo y no sentí nada. Ahora llevo a toda mi familia.”</p><div class="who"><div>L</div><span><b>Lucía</b><small>Paciente de limpieza</small></span></div></div>
-<div class="r rv d1"><span class="stars">★★★★★</span><p>“Me dieron el presupuesto por escrito y pude pagar mis brackets en cuotas. Muy recomendados.”</p><div class="who"><div>M</div><span><b>Marco</b><small>Paciente de ortodoncia</small></span></div></div>
-<div class="r rv d2"><span class="stars">★★★★★</span><p>“Mi hijo salió feliz de su primera consulta. La doctora tiene mucha paciencia con los niños.”</p><div class="who"><div>C</div><span><b>Carmen</b><small>Mamá de Thiago</small></span></div></div>
+<div class="r rv"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Siempre tuve miedo al dentista, pero aquí me explicaron todo y no sentí nada. Ahora llevo a toda mi familia.”</p><div class="who"><div>L</div><span><b>Lucía</b><small>Paciente de limpieza</small></span></div></div>
+<div class="r rv d1"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Me dieron el presupuesto por escrito y pude pagar mis brackets en cuotas. Muy recomendados.”</p><div class="who"><div>M</div><span><b>Marco</b><small>Paciente de ortodoncia</small></span></div></div>
+<div class="r rv d2"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Mi hijo salió feliz de su primera consulta. La doctora tiene mucha paciencia con los niños.”</p><div class="who"><div>C</div><span><b>Carmen</b><small>Mamá de Thiago</small></span></div></div>
 </div>
 <p class="note-ex">Opiniones de ejemplo para esta demostración.</p>
 </div>
@@ -505,9 +521,9 @@ Alba Dental</a>
 <h2 class="h2 rv d1">Agenda <em>tu cita</em></h2>
 <p class="sub rv d2" style="margin-bottom:26px">Completa tus datos y se abrirá WhatsApp con tu mensaje listo. Te confirmamos el horario en minutos.</p>
 <div class="info rv d3">
-<div><span class="ic">📍</span><span><b>Dirección</b>Jr. Ejemplo 789, Huánuco (dirección de muestra)</span></div>
-<div><span class="ic">🕘</span><span><b>Horario</b>Lun–Vie: 9:00 a. m. – 8:00 p. m. · Sáb: 9:00 a. m. – 2:00 p. m.</span></div>
-<div><span class="ic">📞</span><span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Dirección</b>Jr. Ejemplo 789, Huánuco (dirección de muestra)</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Horario</b>Lun–Vie: 9:00 a. m. – 8:00 p. m. · Sáb: 9:00 a. m. – 2:00 p. m.</span></div>
+<div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
 </div>
 </div>
 <form id="f" class="rv d2">
@@ -551,7 +567,7 @@ Alba Dental</a>
 <div><h4>Horario</h4>Lun–Vie: 9 a. m. – 8 p. m.<br>Sáb: 9 a. m. – 2 p. m.</div>
 <div><h4>Contacto</h4>Jr. Ejemplo 789, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
-<div class="credit"><a href="#citas" style="color:#fff">📕 Libro de reclamaciones</a> · Página de demostración con un negocio inventado. Fotos: Unsplash. Diseñada por <a href="https://denis-tumbay-web.vercel.app">nuByte</a> · Agencia digital</div>
+<div class="credit"><a href="#libro-de-reclamaciones" role="button" aria-haspopup="dialog" data-lr style="color:#fff"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Libro de reclamaciones</a> · Página de demostración con un negocio inventado. Fotos: Unsplash. Diseñada por <a href="https://denis-tumbay-web.vercel.app">nuByte</a> · Agencia digital</div>
 </div>
 </footer>
 
@@ -659,6 +675,19 @@ window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank');
 </script>
 <script>
 if(/[?&]static/.test(location.search)){addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.cnt').forEach(function(e){var v=+e.dataset.to;e.textContent=(e.dataset.pre||'')+v.toLocaleString('es-PE')+(e.dataset.suf||'')})});document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'})}
+/* Libro de reclamaciones: aviso de demo */
+document.addEventListener('click',function(e){var a=e.target.closest('[data-lr]');if(!a)return;e.preventDefault();var lr=document.getElementById('libro-de-reclamaciones');if(lr.showModal)lr.showModal();else alert(lr.querySelector('p').textContent)});
+document.addEventListener('click',function(e){if(e.target.id==='libro-de-reclamaciones')e.target.close()});
+/* anclas: la sección aterriza con su título visible bajo el menú fijo, aunque carguen fotos en el camino */
+(function(){
+var H=function(){var s=document.querySelector('section');return parseFloat(s&&getComputedStyle(s).scrollMarginTop)||64};
+function ir(el){var beh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',n=0,last=-1,quieto=0,t0=Date.now();
+function y(){var m=Math.max(parseFloat(getComputedStyle(el).scrollMarginTop)||0,H());return Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-m))}
+scrollTo({top:y(),behavior:beh});
+var t=setInterval(function(){if(Math.abs(scrollY-last)<1){if(++quieto>=2){if(Math.abs(y()-scrollY)>3&&n<5){n++;quieto=0;scrollTo({top:y(),behavior:beh})}else clearInterval(t)}}else quieto=0;last=scrollY;if(Date.now()-t0>7000)clearInterval(t)},120)}
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey)return;var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var el;try{el=document.querySelector(id)}catch(_){return}if(!el)return;e.preventDefault();history.pushState(null,'',id);requestAnimationFrame(function(){ir(el)})});
+})();
 </script>
+<dialog class="lr" id="libro-de-reclamaciones" aria-labelledby="lrT"><div class="ico"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3 id="lrT">Libro de reclamaciones</h3><p>Aquí va el Libro de reclamaciones virtual de tu negocio. Lo incluimos en tu página real.</p><form method="dialog"><button>Entendido</button></form></dialog>
 </body>
 </html>
