@@ -82,6 +82,7 @@ header.menu-on.fix{background:#fff;box-shadow:none}
 .hero{background:#fff}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:90px}
+.hero .wrap>*{max-width:calc(55vw - 48px - max(24px,(100vw - 1200px) / 2 + 24px))}
 .chip{display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid #CFE6EE;color:var(--b2);font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;margin-bottom:22px;box-shadow:0 8px 20px -12px rgba(19,41,61,.3)}
 .chip i{width:8px;height:8px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 4px rgba(34,160,107,.18)}
 h1{font-size:clamp(54px,7.4vw,104px);line-height:.95;margin:0 0 24px;max-width:640px}
@@ -93,7 +94,7 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.95;margin:0 0 24px;max-width:6
 .float{position:absolute;z-index:3;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -14px rgba(19,41,61,.35);display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);animation:bob 5s ease-in-out infinite}
 .float b{display:block;font-size:16px;color:var(--ink)}
 .float .ic{width:42px;height:42px;border-radius:12px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:20px}
-.f1{right:4%;bottom:9%}.f2{left:50%;top:50%;animation-delay:1.8s}
+.f1{right:4%;bottom:17%}.f2{left:50%;top:50%;animation-delay:1.8s}
 @keyframes bob{50%{transform:translateY(-10px)}}
 
 /* cifras */
@@ -102,6 +103,7 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.95;margin:0 0 24px;max-width:6
 .stats div{display:flex;flex-direction:column;gap:2px}
 .stats b{font-family:'Instrument Serif',serif;font-weight:400;font-size:50px;line-height:1;color:var(--acc)}
 .stats span{color:#C5D6E2;font-size:15px}
+.stats .wrap{position:relative}.stats .ex{position:absolute;top:10px;right:24px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#13293D;background:var(--acc);padding:4px 10px;border-radius:999px}
 
 section{padding:110px 0;scroll-margin-top:64px}
 .soft{background:var(--soft)}
@@ -273,6 +275,7 @@ footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:
 .wa-float svg{width:32px;height:32px;fill:#fff}
 @keyframes ring{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 14px rgba(37,211,102,0)}}
 :focus-visible{outline:2px solid var(--b);outline-offset:3px}
+body:not(.flt) .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s}
 
 /* aparición al bajar */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -311,7 +314,7 @@ h1{font-size:50px}
 .lead{font-size:16.5px;margin-bottom:24px}
 .cta .btn{flex:1 1 auto;padding:14px 18px;font-size:15px}
 .trust{margin-top:24px;font-size:14px;gap:8px 16px}
-.stats b{font-size:40px}
+.stats b{font-size:40px}.stats .wrap{padding-top:44px}.stats .ex{left:18px;right:auto}
 .grid{grid-template-columns:1fr}.card.big{grid-column:auto;flex-direction:column}.card.big .ph{height:200px;flex:none}.card.big .bd{padding:22px 24px 20px}.card.big h3{font-size:32px}
 .ba{aspect-ratio:4/4.2;border-radius:22px}
 .ilus{font-size:11px;top:12px;padding:6px 10px}.ba-before .ilus{left:12px}.ba-after .ilus{right:12px}
@@ -324,7 +327,6 @@ h1{font-size:50px}
 form{padding:24px 18px}
 footer .cols{grid-template-columns:1fr}
 .go .btn{flex:1 1 auto}
-body:not(.flt) .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -374,6 +376,7 @@ Alba Dental</a>
 </div>
 
 <div class="stats"><div class="wrap">
+<span class="ex">Cifras de ejemplo · demo</span>
 <div><b class="cnt" data-to="2500" data-pre="+">+2,500</b><span>pacientes atendidos</span></div>
 <div><b>10</b><span>años de experiencia</span></div>
 <div><b class="cnt" data-to="98" data-suf="%">98%</b><span>recomiendan</span></div>
