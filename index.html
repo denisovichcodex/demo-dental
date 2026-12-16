@@ -405,15 +405,15 @@ var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
 function bonita(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]}
 document.getElementById('f').addEventListener('submit',function(e){
 e.preventDefault();
-var d=new FormData(this),q=encodeURIComponent;
-var msg='Hola Alba Dental 🦷, quiero agendar una cita.%0A'+
-'*Nombre:* '+q(d.get('n'))+'%0A'+
-'*Cita:* '+q(d.get('p'))+'%0A'+
-'*Tratamiento:* '+q(d.get('t'))+'%0A'+
-'*Día:* '+q(bonita(d.get('d')))+', turno '+q(d.get('h').toLowerCase())+
-(d.get('c')?'%0A*Comentario:* '+q(d.get('c')):'')+
-'%0A%0A(Mensaje enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+msg,'_blank');
+var d=new FormData(this);
+var msg='Hola Alba Dental 🦷, quiero agendar una cita.\n'+
+'*Nombre:* '+d.get('n')+'\n'+
+'*Cita:* '+d.get('p')+'\n'+
+'*Tratamiento:* '+d.get('t')+'\n'+
+'*Día:* '+bonita(d.get('d'))+', turno '+d.get('h').toLowerCase()+
+(d.get('c')?'\n*Comentario:* '+d.get('c'):'')+
+'\n\n(Mensaje enviado desde la demo de nuByte)';
+window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank');
 });
 document.querySelector('input[type=date]').min=new Date().toISOString().slice(0,10);
 </script>
