@@ -249,7 +249,6 @@ section{padding:110px 0;scroll-margin-top:64px}
 .gbadge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--mut);margin-bottom:30px}.gbadge b{font-size:20px;color:var(--ink)}
 
 /* citas */
-.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
 .info{display:grid;gap:12px}
 .info div{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;line-height:1.5}
 .info .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:20px}
@@ -259,11 +258,22 @@ form h3{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:
 label{font-weight:700;font-size:14px;display:grid;gap:6px}
 input,select,textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:13px 14px;min-height:48px;border:1.5px solid #D3E2E9;border-radius:14px;background:#FAFCFD;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 4px rgba(26,139,176,.14)}
-.row{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.hint{margin:-6px 0 0;font-size:14px;color:var(--mut);line-height:1.5}
-.hint.warn{color:#B42318;font-weight:700}
-form .btn{width:100%}
-.note{font-size:13px;color:#5C7084;margin:0;text-align:center}
+.info3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+/* reservas reales (Cal.com, carga diferida) */
+.cal-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:8px;box-shadow:0 30px 60px -40px rgba(19,41,61,.4)}
+.cal-box{position:relative;width:100%;min-height:620px;border-radius:22px;overflow:hidden}
+.cal-box.ok{min-height:0}
+.cal-box iframe{display:block}
+.cal-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--mut);background:var(--soft);border-radius:22px}
+.cal-wait p{margin:0;line-height:1.5;max-width:340px}
+.cal-wait a{color:var(--b2);font-weight:700}
+.cal-box.ok .cal-wait{display:none}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--b);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cal-box.err .spin{display:none}
+.cal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;margin-top:14px;padding:0 6px}
+.wa-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;color:var(--b2);text-underline-offset:3px}
+.demo-tag{font-size:13px;color:#5C7084;line-height:1.5}
 
 details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 22px;margin-bottom:12px;transition:box-shadow .2s}
 details[open]{box-shadow:0 14px 30px -20px rgba(19,41,61,.4)}
@@ -287,7 +297,7 @@ footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:
 .wa-float svg{width:32px;height:32px;fill:#fff}
 @keyframes ring{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 14px rgba(37,211,102,0)}}
 :focus-visible{outline:2px solid var(--b);outline-offset:3px}
-body:not(.flt) .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s}
+body:not(.flt) .wa-float,body.cal-on .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s}
 
 /* aparición al bajar */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -301,7 +311,7 @@ body:not(.flt) .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);
 .f2{display:none}.f1{right:20px;bottom:24px}
 .stats .wrap{grid-template-columns:1fr 1fr}
 .grid{grid-template-columns:1fr 1fr}.card.big{grid-column:span 2}
-.ba-wrap,.split,.book,.ortho{grid-template-columns:1fr}.ba-info{order:-1}
+.ba-wrap,.split,.ortho{grid-template-columns:1fr}.info3{grid-template-columns:1fr}.ba-info{order:-1}
 .steps{grid-template-columns:1fr 1fr}.step.big{grid-column:span 2;grid-row:auto;min-height:0}
 .team{grid-template-columns:1fr 1fr 1fr}
 .reviews{grid-template-columns:1fr 1fr}.r:first-child{grid-column:span 2}
@@ -335,8 +345,8 @@ h1{font-size:50px}
 .team{grid-template-columns:1fr;gap:14px}.doc{aspect-ratio:auto;height:380px}
 .reviews{grid-template-columns:1fr}.r:first-child{grid-column:auto}.r:first-child p{font-size:25px}
 .ph-stack{height:330px}.ph-stack .bdg b{font-size:38px}
-.row{grid-template-columns:1fr}
 form{padding:24px 18px}
+.cal-card{padding:4px;border-radius:22px;margin:0 -8px}.cal-box{min-height:760px;border-radius:18px}
 footer .cols{grid-template-columns:1fr}
 .go .btn{flex:1 1 auto}
 }
@@ -360,15 +370,15 @@ html{scroll-behavior:auto}
 <a class="logo" href="/" aria-label="Alba Dental, ir al inicio">
 <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c-6 0-10 5-10 12 0 6 2 9 4 14 2 6 3 12 7 12 3 0 3-6 5-10 1-2 2-3 4-3s3 1 4 3c2 4 2 10 5 10 4 0 5-6 7-12 2-5 4-8 4-14 0-7-4-12-10-12-4 0-6 2-10 2S18 6 14 6z" fill="#1A8BB0"/><path d="M15 14c-3 0-5 3-5 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
 Alba Dental</a>
-<nav class="links" aria-label="Secciones"><a href="#tratamientos">Tratamientos</a><a href="#resultados">Antes y después</a><a href="#ortodoncia">Ortodoncia</a><a href="#equipo">Equipo</a><a href="#citas">Citas</a></nav>
+<nav class="links" aria-label="Secciones"><a href="#tratamientos">Tratamientos</a><a href="#resultados">Antes y después</a><a href="#ortodoncia">Ortodoncia</a><a href="#equipo">Equipo</a><a href="#citas">Reservar</a></nav>
 <div class="acts">
-<a class="btn btn-b btn-sm" href="#citas">Agendar cita</a>
+<a class="btn btn-b btn-sm" href="#citas">Reservar cita</a>
 <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div>
 </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú" hidden>
-<a href="#tratamientos">Tratamientos</a><a href="#resultados">Antes y después</a><a href="#ortodoncia">Ortodoncia</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#citas">Citas</a>
+<a href="#tratamientos">Tratamientos</a><a href="#resultados">Antes y después</a><a href="#ortodoncia">Ortodoncia</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#citas">Reservar</a>
 <a class="btn btn-b" href="#citas">Agendar evaluación gratis</a>
 </nav>
 
@@ -440,7 +450,7 @@ Alba Dental</a>
 <div class="head"><div><span class="kicker rv">Tu primera visita</span><h2 class="h2 rv d1">Sin sorpresas, <em>paso a paso</em></h2></div>
 <p class="sub rv d2">Sabes qué se hará y cuánto cuesta antes de empezar.</p></div>
 <div class="steps">
-<div class="step big rv"><div class="n">01</div><h3>Agendas por WhatsApp</h3><p>Eliges el día y el turno que te acomoden.</p></div>
+<div class="step big rv"><div class="n">01</div><h3>Reservas en línea</h3><p>Eliges el día y la hora libres aquí mismo, en la página.</p></div>
 <div class="step rv d1"><div class="n">02</div><h3>Evaluación gratis</h3><p>Revisamos tu boca y resolvemos tus dudas.</p></div>
 <div class="step rv d2"><div class="n">03</div><h3>Plan y presupuesto</h3><p>Te damos el plan con precios por escrito.</p></div>
 <div class="step wide rv d3"><div class="n">04</div><h3>Tratamiento y control</h3><p>Te acompañamos hasta el final.</p></div>
@@ -515,33 +525,22 @@ Alba Dental</a>
 </section>
 
 <section id="citas" class="soft">
-<div class="wrap book">
-<div>
-<span class="kicker rv">Citas</span>
-<h2 class="h2 rv d1">Agenda <em>tu cita</em></h2>
-<p class="sub rv d2" style="margin-bottom:26px">Completa tus datos y se abrirá WhatsApp con tu mensaje listo. Te confirmamos el horario en minutos.</p>
-<div class="info rv d3">
+<div class="wrap">
+<div class="head"><div><span class="kicker rv">Citas</span>
+<h2 class="h2 rv d1">Reserva tu <em>evaluación</em></h2></div>
+<p class="sub rv d2">Elige el día y la hora que te acomoden. Te llega la confirmación a tu correo.</p></div>
+<div class="cal-card rv d2">
+<div class="cal-box" id="cal-alba"><div class="cal-wait" id="calWait" role="status"><span class="spin" aria-hidden="true"></span><p>Cargando los días y horas libres…</p></div></div>
+</div>
+<div class="cal-foot">
+<a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/51900202072?text=Hola%20Alba%20Dental%2C%20quiero%20agendar%20una%20cita.%0A%0A(Mensaje%20enviado%20desde%20la%20demo%20de%20nuByte)">¿Prefieres WhatsApp? Escríbenos</a>
+<span class="demo-tag">Demo: las reservas llegan a nuByte, la agencia que creó esta página.</span>
+</div>
+<div class="info info3 rv d3">
 <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Dirección</b>Jr. Ejemplo 789, Huánuco (dirección de muestra)</span></div>
 <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Horario</b>Lun–Vie: 9:00 a. m. – 8:00 p. m. · Sáb: 9:00 a. m. – 2:00 p. m.</span></div>
 <div><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
 </div>
-</div>
-<form id="f" class="rv d2">
-<h3>Datos de tu cita</h3>
-<div class="row">
-<label>Tu nombre<input name="n" required placeholder="Ej.: Carla"></label>
-<label>¿Para quién es?<select name="p"><option>Para mí</option><option>Para mi hijo o hija</option><option>Para otro familiar</option></select></label>
-</div>
-<label>Tratamiento<select name="t" id="fTrat"><option>Evaluación gratis</option><option>Limpieza dental</option><option>Blanqueamiento</option><option>Ortodoncia</option><option>Implantes</option><option>Dolor o curación</option></select></label>
-<div class="row">
-<label>Día<input type="date" name="d" id="fDia" required></label>
-<label>Turno<select name="h" id="turno"><option value="Mañana">Mañana (9 a. m. – 1 p. m.)</option><option value="Tarde">Tarde (1 p. m. – 8 p. m.)</option></select></label>
-</div>
-<p class="hint" id="turnoHint" aria-live="polite">Atendemos de lunes a viernes de 9 a. m. a 8 p. m. y los sábados solo en la mañana.</p>
-<label>Comentario (opcional)<textarea name="c" rows="3" placeholder="Ej.: me duele una muela desde ayer"></textarea></label>
-<button class="btn btn-b" type="submit">Enviar por WhatsApp</button>
-<p class="note">Demo: el mensaje llega a nuByte, la agencia que creó esta página.</p>
-</form>
 </div>
 </section>
 
@@ -576,9 +575,6 @@ Alba Dental</a>
 </a>
 
 <script>
-/* hora de Perú (America/Lima, UTC-5 todo el año) sin importar la zona del aparato */
-function lima(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()-300)*60000)}
-function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ===== ANTES Y DESPUÉS: casos ilustrativos (edítalos aquí) =====
@@ -646,32 +642,6 @@ function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);fin(Math.round(to*(1-
 requestAnimationFrame(step)})},{threshold:.5});
 document.querySelectorAll('.cnt').forEach(function(el){co.observe(el)});
 
-/* turnos: lun-vie mañana y tarde; sábado solo mañana; domingo cerrado */
-var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-function fecha(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
-function bonita(s){var d=fecha(s);return dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]}
-var fDia=document.getElementById('fDia'),turno=document.getElementById('turno'),hint=document.getElementById('turnoHint'),hint0=hint.textContent;
-function turnos(){var wd=fDia.value?fecha(fDia.value).getDay():-1;
-turno.options[0].text=wd===6?'Mañana (9 a. m. – 2 p. m.)':'Mañana (9 a. m. – 1 p. m.)';
-turno.options[1].disabled=wd===6;if(wd===6)turno.value='Mañana';
-fDia.setCustomValidity(wd===0?'Los domingos no atendemos. Elige otro día.':'');
-hint.classList.toggle('warn',wd===0);
-hint.textContent=wd===0?'Los domingos no atendemos. Elige de lunes a sábado.':wd===6?'Los sábados atendemos solo en la mañana, de 9 a. m. a 2 p. m.':hint0}
-fDia.addEventListener('change',turnos);
-var hoy=lima();fDia.min=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
-
-document.getElementById('f').addEventListener('submit',function(e){
-e.preventDefault();
-var d=new FormData(this);
-var msg='Hola Alba Dental, quiero agendar una cita.\n'+
-'*Nombre:* '+d.get('n')+'\n'+
-'*Cita:* '+d.get('p')+'\n'+
-'*Tratamiento:* '+d.get('t')+'\n'+
-'*Día:* '+bonita(d.get('d'))+', turno '+turno.options[turno.selectedIndex].text.toLowerCase()+
-(d.get('c')?'\n*Comentario:* '+d.get('c'):'')+
-'\n\n(Mensaje enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank');
-});
 </script>
 <script>
 if(/[?&]static/.test(location.search)){addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});document.querySelectorAll('.cnt').forEach(function(e){var v=+e.dataset.to;e.textContent=(e.dataset.pre||'')+v.toLocaleString('es-PE')+(e.dataset.suf||'')})});document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'})}
@@ -686,6 +656,34 @@ function y(){var m=Math.max(parseFloat(getComputedStyle(el).scrollMarginTop)||0,
 scrollTo({top:y(),behavior:beh});
 var t=setInterval(function(){if(Math.abs(scrollY-last)<1){if(++quieto>=2){if(Math.abs(y()-scrollY)>3&&n<5){n++;quieto=0;scrollTo({top:y(),behavior:beh})}else clearInterval(t)}}else quieto=0;last=scrollY;if(Date.now()-t0>7000)clearInterval(t)},120)}
 document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey)return;var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var el;try{el=document.querySelector(id)}catch(_){return}if(!el)return;e.preventDefault();history.pushState(null,'',id);requestAnimationFrame(function(){ir(el)})});
+})();
+</script>
+<script>
+/* ===== RESERVAS REALES con Cal.com (inline embed oficial) =====
+   Agenda: https://cal.com/nubyte/alba-dental · Se carga solo cuando el visitante se acerca a #citas. */
+(function(){
+var box=document.getElementById('cal-alba'),wait=document.getElementById('calWait'),started=false,timer;
+var WA='https://wa.me/51900202072?text=Hola%20Alba%20Dental%2C%20quiero%20agendar%20una%20cita.%0A%0A(Mensaje%20enviado%20desde%20la%20demo%20de%20nuByte)';
+function fail(){if(box.classList.contains('ok'))return;box.classList.add('err');
+wait.querySelector('p').innerHTML='No pudimos cargar el calendario. <a target="_blank" rel="noopener" href="'+WA+'">Reserva por WhatsApp</a>.'}
+function load(){if(started)return;started=true;
+/* código oficial de Cal.com (Embed Snippet Generator) */
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "alba", {origin:"https://app.cal.com"});
+Cal.ns.alba("inline", {
+  elementOrSelector:"#cal-alba",
+  config: {"layout":"month_view","theme":"light"},
+  calLink: "nubyte/alba-dental",
+});
+/* color de marca de Alba Dental */
+Cal.ns.alba("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#126F8E"}},"hideEventTypeDetails":false,"layout":"month_view"});
+Cal.ns.alba("on",{action:"linkReady",callback:function(){clearTimeout(timer);box.classList.add('ok')}});
+Cal.ns.alba("on",{action:"linkFailed",callback:fail});
+timer=setTimeout(fail,20000)}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){o.disconnect();load()}},{rootMargin:'900px 0px'});o.observe(box)}
+else addEventListener('load',load);
+/* el botón flotante no tapa las horas mientras el calendario está en pantalla */
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){document.body.classList.toggle('cal-on',es[0].isIntersecting)},{rootMargin:'-80px 0px'}).observe(box);
 })();
 </script>
 <dialog class="lr" id="libro-de-reclamaciones" aria-labelledby="lrT"><div class="ico"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3 id="lrT">Libro de reclamaciones</h3><p>Aquí va el Libro de reclamaciones virtual de tu negocio. Lo incluimos en tu página real.</p><form method="dialog"><button>Entendido</button></form></dialog>
