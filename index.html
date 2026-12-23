@@ -27,6 +27,9 @@
 <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=800&h=700&fit=crop&crop=focalpoint&fp-x=.7&fp-y=.55&q=62&auto=format" media="(max-width:560px)">
 <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=1100&h=1250&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.5&q=60&auto=format" media="(min-width:561px)">
 <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Dentist","@id":"https://albadental-huanuco.vercel.app/#negocio","name":"Alba Dental (demo)","description":"Página de demostración de un consultorio dental inventado, hecha por nuByte. Limpieza, blanqueamiento, ortodoncia, implantes y odontopediatría en Huánuco.","priceRange":"S/ 50 - S/ 350","paymentAccepted":"Efectivo, Yape, Plin y tarjetas","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Tratamientos y precios referenciales","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Limpieza dental"},"priceSpecification":{"@type":"PriceSpecification","minPrice":60,"priceCurrency":"PEN"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Blanqueamiento"},"priceSpecification":{"@type":"PriceSpecification","minPrice":350,"priceCurrency":"PEN"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curaciones y endodoncia"},"priceSpecification":{"@type":"PriceSpecification","minPrice":70,"priceCurrency":"PEN"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Odontopediatría"},"priceSpecification":{"@type":"PriceSpecification","minPrice":50,"priceCurrency":"PEN"}}]},"url":"https://albadental-huanuco.vercel.app/","image":"https://albadental-huanuco.vercel.app/og.jpg","currenciesAccepted":"PEN","address":{"@type":"PostalAddress","addressLocality":"Huánuco","addressRegion":"Huánuco","addressCountry":"PE"},"areaServed":{"@type":"City","name":"Huánuco"}},{"@type":"FAQPage","@id":"https://albadental-huanuco.vercel.app/#preguntas","inLanguage":"es-PE","mainEntity":[{"@type":"Question","name":"¿La evaluación de verdad es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. En la primera visita revisamos tu boca y te damos el plan y el presupuesto, sin costo y sin compromiso."}},{"@type":"Question","name":"¿Cuánto cuesta una limpieza dental?","acceptedAnswer":{"@type":"Answer","text":"Desde S/ 60. Las curaciones van desde S/ 70 y el blanqueamiento desde S/ 350. El precio final se define en tu evaluación."}},{"@type":"Question","name":"¿Puedo pagar en cuotas?","acceptedAnswer":{"@type":"Answer","text":"Sí. La ortodoncia y los tratamientos largos se pueden pagar en cuotas mensuales. Aceptamos efectivo, Yape, Plin y tarjetas."}},{"@type":"Question","name":"¿Cuánto dura la ortodoncia?","acceptedAnswer":{"@type":"Answer","text":"En promedio, de 12 a 18 meses. Tienes un control cada mes y al terminar te entregamos tus retenedores."}},{"@type":"Question","name":"¿El blanqueamiento da sensibilidad?","acceptedAnswer":{"@type":"Answer","text":"Es normal sentir un poco de sensibilidad uno o dos días. Protegemos tus encías durante la sesión y te damos los cuidados por escrito."}},{"@type":"Question","name":"¿Atienden a niños?","acceptedAnswer":{"@type":"Answer","text":"Sí, tenemos una especialista en odontopediatría que atiende a los más pequeños con paciencia."}},{"@type":"Question","name":"Tengo mucho dolor, ¿me pueden atender hoy?","acceptedAnswer":{"@type":"Answer","text":"Escríbenos por WhatsApp y te buscamos un espacio lo antes posible dentro de nuestro horario."}},{"@type":"Question","name":"¿Alba Dental es un consultorio real?","acceptedAnswer":{"@type":"Answer","text":"No. Es una demostración de nuByte, agencia digital de Huánuco. El consultorio, los dentistas, los precios y las opiniones son de ejemplo, y las reservas llegan a nuByte."}}]}]}
+</script>
 <style>
 /* fuentes propias (WOFF2) */
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif.woff2) format('woff2')}
@@ -266,13 +269,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 .cal-box{position:relative;width:100%;min-height:620px;border-radius:22px;overflow:hidden}
 .cal-box.ok{min-height:0}
 .cal-box iframe{display:block}
+.cal-box[hidden],.cal-gate[hidden]{display:none}
+.cal-gate{padding:34px 30px;background:var(--soft);border-radius:22px}
+.cal-gate p{margin:12px 0 0;color:var(--mut);max-width:60ch}
+.acepto{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;min-height:44px;font-size:17px;font-weight:600;cursor:pointer}
+.acepto input{width:26px;height:26px;margin:0;accent-color:var(--b)}
+.acepto a{color:var(--b2)}
 .cal-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--mut);background:var(--soft);border-radius:22px}
 .cal-wait p{margin:0;line-height:1.5;max-width:340px}
 .cal-wait a{color:var(--b2);font-weight:700}
 .cal-box.ok .cal-wait{display:none}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--b);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cal-box.err .spin{display:none}
+.cal-box.err .spin{display:none}.cal-box:focus{outline:none}
 .cal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;margin-top:14px;padding:0 6px}
 .wa-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:17px;color:var(--b2);text-underline-offset:3px}
 .demo-tag{font-size:15px;color:#4A535C;line-height:1.5}
@@ -354,7 +363,7 @@ h1{font-size:50px}
 .reviews{grid-template-columns:1fr}.r:first-child{grid-column:auto}.r:first-child p{font-size:25px}
 .ph-stack{height:330px}.ph-stack .bdg b{font-size:38px}
 form{padding:24px 18px}
-.cal-card{padding:4px;border-radius:22px;margin:0 -8px}.cal-box{min-height:760px;border-radius:18px}
+.cal-card{padding:4px;border-radius:22px;margin:0 -8px}.cal-gate{padding:22px 16px;border-radius:18px}.cal-box{min-height:760px;border-radius:18px}
 footer .cols{grid-template-columns:1fr}
 .go .btn{flex:1 1 auto}
 }
@@ -535,7 +544,7 @@ Alba Dental</a>
 <section id="opiniones">
 <div class="wrap">
 <div class="head"><div><span class="kicker rv">Opiniones</span><h2 class="h2 rv d1">Pacientes que <em>ya sonríen</em></h2></div>
-<div class="rv d2"><p class="sub" style="margin-bottom:12px">Lo que dicen nuestros pacientes en Google.</p><div class="gbadge"><b>4.9</b><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><span>128 reseñas en Google</span></div></div></div>
+<div class="rv d2"><p class="sub" style="margin-bottom:12px">Aquí irían las reseñas reales de Google de tu consultorio.</p><div class="gbadge"><b>4.9</b><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><span>128 reseñas (ejemplo)</span></div></div></div>
 <div class="reviews">
 <div class="r rv"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Siempre tuve miedo al dentista, pero aquí me explicaron todo y no sentí nada. Ahora llevo a toda mi familia.”</p><div class="who"><div>L</div><span><b>Lucía</b><small>Paciente de limpieza</small></span></div></div>
 <div class="r rv d1"><span class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg><svg class="i s" aria-hidden="true"><use href="#i-star"/></svg></span><p>“Me dieron el presupuesto por escrito y pude pagar mis brackets en cuotas. Muy recomendados.”</p><div class="who"><div>M</div><span><b>Marco</b><small>Paciente de ortodoncia</small></span></div></div>
@@ -551,7 +560,12 @@ Alba Dental</a>
 <h2 class="h2 rv d1">Reserva tu <em>evaluación</em></h2></div>
 <p class="sub rv d2">Elige el día y la hora que te acomoden. Te llega la confirmación a tu correo.</p></div>
 <div class="cal-card rv d2">
-<div class="cal-box" id="cal-alba"><div class="cal-wait" id="calWait" role="status"><span class="spin" aria-hidden="true"></span><p>Cargando los días y horas libres…</p></div></div>
+<div class="cal-gate" id="calGate">
+<label class="acepto"><input type="checkbox" id="calOk"><span>Acepto que usen mi nombre, correo y teléfono para agendar mi cita, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+<p>Marca la casilla para ver los días y horas libres. Es una demo: tu reserva llega a nuByte, no a un consultorio.</p>
+<noscript><p>Para ver el calendario activa JavaScript o escríbenos por WhatsApp.</p></noscript>
+</div>
+<div class="cal-box" id="cal-alba" hidden><div class="cal-wait" id="calWait" role="status"><span class="spin" aria-hidden="true"></span><p>Cargando los días y horas libres…</p></div></div>
 </div>
 <div class="cal-foot">
 <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/51900202072?text=Hola%20Alba%20Dental%2C%20quiero%20agendar%20una%20cita.%0A%0A(Mensaje%20enviado%20desde%20la%20demo%20de%20nuByte)">¿Prefieres WhatsApp? Escríbenos</a>
@@ -565,14 +579,18 @@ Alba Dental</a>
 </div>
 </section>
 
-<section>
+<section id="preguntas">
 <div class="wrap" style="max-width:880px">
 <div style="text-align:center"><span class="kicker rv">Preguntas</span><h2 class="h2 rv d1" style="margin-bottom:34px">Preguntas <em>frecuentes</em></h2></div>
 <div class="rv d2">
 <details><summary>¿La evaluación de verdad es gratis?</summary><p>Sí. En la primera visita revisamos tu boca y te damos el plan y el presupuesto, sin costo y sin compromiso.</p></details>
+<details><summary>¿Cuánto cuesta una limpieza dental?</summary><p>Desde S/ 60. Las curaciones van desde S/ 70 y el blanqueamiento desde S/ 350. El precio final se define en tu evaluación.</p></details>
 <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí. La ortodoncia y los tratamientos largos se pueden pagar en cuotas mensuales. Aceptamos efectivo, Yape, Plin y tarjetas.</p></details>
+<details><summary>¿Cuánto dura la ortodoncia?</summary><p>En promedio, de 12 a 18 meses. Tienes un control cada mes y al terminar te entregamos tus retenedores.</p></details>
+<details><summary>¿El blanqueamiento da sensibilidad?</summary><p>Es normal sentir un poco de sensibilidad uno o dos días. Protegemos tus encías durante la sesión y te damos los cuidados por escrito.</p></details>
 <details><summary>¿Atienden a niños?</summary><p>Sí, tenemos una especialista en odontopediatría que atiende a los más pequeños con paciencia.</p></details>
 <details><summary>Tengo mucho dolor, ¿me pueden atender hoy?</summary><p>Escríbenos por WhatsApp y te buscamos un espacio lo antes posible dentro de nuestro horario.</p></details>
+<details><summary>¿Alba Dental es un consultorio real?</summary><p>No. Es una demostración de nuByte, agencia digital de Huánuco. El consultorio, los dentistas, los precios y las opiniones son de ejemplo, y las reservas llegan a nuByte.</p></details>
 </div>
 <iframe class="map rv" loading="lazy" title="Mapa de Huánuco" src="https://www.google.com/maps?q=Plaza%20de%20Armas%2C%20Hu%C3%A1nuco%2C%20Per%C3%BA&output=embed"></iframe>
 <div class="go rv"><a class="btn btn-w" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+Armas+Hu%C3%A1nuco">Abrir en Google Maps</a><a class="btn btn-w" target="_blank" rel="noopener" href="https://waze.com/ul?q=Plaza%20de%20Armas%20Hu%C3%A1nuco&navigate=yes">Ir con Waze</a></div>
@@ -583,7 +601,7 @@ Alba Dental</a>
 <div class="wrap">
 <div class="cols">
 <div><h4>Alba Dental</h4>Consultorio dental en Huánuco.<br>Una sonrisa sana, sin miedo.</div>
-<div><h4>Tratamientos</h4><a href="#tratamientos">Limpieza</a><br><a href="#ortodoncia">Ortodoncia</a><br><a href="#tratamientos">Implantes</a></div>
+<div><h4>Tratamientos</h4><a href="#tratamientos">Limpieza</a><br><a href="#ortodoncia">Ortodoncia</a><br><a href="#tratamientos">Implantes</a><br><a href="#preguntas">Preguntas frecuentes</a><br><a href="/privacidad.html">Política de privacidad</a></div>
 <div><h4>Horario</h4>Lun–Vie: 9 a. m. – 8 p. m.<br>Sáb: 9 a. m. – 2 p. m.</div>
 <div><h4>Contacto</h4>Jr. Ejemplo 789, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
@@ -605,7 +623,7 @@ function navState(){hd.classList.toggle('fix',scrollY>=bar.offsetHeight);documen
 /* menú de celular */
 var bg=document.getElementById('burger'),mn=document.getElementById('mnav');
 function menu(v){bg.setAttribute('aria-expanded',v);bg.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú');hd.classList.toggle('menu-on',v);document.body.classList.toggle('lock',v);
-if(v){hd.classList.add('fix');mn.hidden=false;requestAnimationFrame(function(){mn.classList.add('on')});setTimeout(function(){mn.querySelector('a').focus()},60)}
+if(v){hd.classList.add('fix');mn.hidden=false;requestAnimationFrame(function(){if(bg.getAttribute('aria-expanded')==='true')mn.classList.add('on')});setTimeout(function(){mn.querySelector('a').focus()},60)}
 else{mn.classList.remove('on');navState();setTimeout(function(){if(!mn.classList.contains('on'))mn.hidden=true},300)}}
 bg.onclick=function(){menu(bg.getAttribute('aria-expanded')!=='true')};
 mn.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
@@ -657,7 +675,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e
 </script>
 <script>
 /* ===== RESERVAS REALES con Cal.com (inline embed oficial) =====
-   Agenda: https://cal.com/nubyte/alba-dental · Se carga solo cuando el visitante se acerca a #citas. */
+   Agenda: https://cal.com/nubyte/alba-dental · Se carga solo cuando el visitante acepta la política de privacidad. */
 (function(){
 var box=document.getElementById('cal-alba'),wait=document.getElementById('calWait'),started=false,timer;
 var WA='https://wa.me/51900202072?text=Hola%20Alba%20Dental%2C%20quiero%20agendar%20una%20cita.%0A%0A(Mensaje%20enviado%20desde%20la%20demo%20de%20nuByte)';
@@ -677,8 +695,10 @@ Cal.ns.alba("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#126
 Cal.ns.alba("on",{action:"linkReady",callback:function(){clearTimeout(timer);box.classList.add('ok')}});
 Cal.ns.alba("on",{action:"linkFailed",callback:fail});
 timer=setTimeout(fail,20000)}
-if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){o.disconnect();load()}},{rootMargin:'900px 0px'});o.observe(box)}
-else addEventListener('load',load);
+/* Cal.com pide nombre, correo y teléfono: el calendario se carga solo después de aceptar la política */
+var ok=document.getElementById('calOk'),gate=document.getElementById('calGate');
+function acepta(){if(!ok.checked)return;gate.hidden=true;box.hidden=false;box.tabIndex=-1;box.focus({preventScroll:true});load()}
+ok.addEventListener('change',acepta);if(ok.checked)acepta();
 /* el botón flotante no tapa las horas mientras el calendario está en pantalla */
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){document.body.classList.toggle('cal-on',es[0].isIntersecting)},{rootMargin:'-80px 0px'}).observe(box);
 })();
